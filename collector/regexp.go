@@ -28,7 +28,8 @@ var (
 			`(\,\s+PID\:\s+\d+\s?)?$`)
 	lmutilLicenseFeatureUsageUserQueuedRegex = regexp.MustCompile(
 		`^\s+(?P<user>[\w[:print:]]+) [\w\-\.]+ [[:print:]]+ [0-9.]+ (?P<ver>\(v[\w\.]+\)) \([\w\-\.]+\/\d+ ` +
-			`\d+\)\s+queued for (?P<licenses>\d+) license[s]?$`)
+			`\d+\)\s+queued for (?P<licenses>\d+) license[s]?` +
+			`(\,\s+PID\:\s+\d+\s?)?$`)
 	lmutilLicenseFeatureGroupReservRegex = regexp.MustCompile(
 		`^(\s+|)(?P<reservation>\d+)\s+\w+\s+for\s+(HOST_GROUP|GROUP)\s+` +
 			`(?P<group>\w+).*$`)
