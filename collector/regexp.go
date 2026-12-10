@@ -26,6 +26,14 @@ var (
 			`\d+\)\, start (?P<since>\w+ \d+\/\d+ \d+\:\d+)(\,\s(?P<licenses>\d+)\s\w+|)` +
 			`(\s+\(linger\:\s\d+\s\/\s\d+\))?` +
 			`(\,\s+PID\:\s+\d+\s?)?$`)
+	// Siemens (saltd) checkouts repeat the version as a bare token before
+	// "(vX)", e.g. "user host _1234 2029.01 (v2029.01) ...". The display is a
+	// single token here, so the greedy user group can no longer take the host.
+	lmutilLicenseFeatureUsageUserBareVersionRegex = regexp.MustCompile(
+		`^\s+(?P<user>[\w[:print:]]+) [\w\-\.]+ \S+ (?P<bare>[0-9.]+) (?P<ver>\(v[\w\.]+\)) \([\w\-\.]+\/\d+ ` +
+			`\d+\)\, start (?P<since>\w+ \d+\/\d+ \d+\:\d+)(\,\s(?P<licenses>\d+)\s\w+|)` +
+			`(\s+\(linger\:\s\d+\s\/\s\d+\))?` +
+			`(\,\s+PID\:\s+\d+\s?)?$`)
 	lmutilLicenseFeatureUsageUserQueuedRegex = regexp.MustCompile(
 		`^\s+(?P<user>[\w[:print:]]+) [\w\-\.]+ [[:print:]]+ [0-9.]+ (?P<ver>\(v[\w\.]+\)) \([\w\-\.]+\/\d+ ` +
 			`\d+\)\s+queued for (?P<licenses>\d+) license[s]?` +

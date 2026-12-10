@@ -332,6 +332,14 @@ func parseLmstatLicenseInfoFeature(outStr [][]string, logger *slog.Logger) (feat
 			matches := reSubMatchMap(lmutilLicenseFeatureUsageUserRegex, lineJoined)
 			username := matches["user"]
 
+			// Prefer the bare-version format when the bare token repeats the
+			// "(vX)" version; the generic regex would put the host in the user.
+			if bare := reSubMatchMap(lmutilLicenseFeatureUsageUserBareVersionRegex, lineJoined); bare["user"] != "" &&
+				bare["ver"] == "(v"+bare["bare"]+")" {
+				matches = bare
+				username = bare["user"]
+			}
+
 			if strings.TrimSpace(username) == "" {
 				logger.Debug("trying lmstat checkout format without a display", "line", lineJoined)
 
